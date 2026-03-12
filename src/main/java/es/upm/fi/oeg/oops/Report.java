@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Map;
 import org.apache.jena.ontology.OntResource;
 import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
 
 /**
  * A Report of a run of all (configured) pitfall checkers.
@@ -62,6 +63,7 @@ public class Report {
         mapper.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS);
         final SimpleModule ontResModule = new SimpleModule();
         ontResModule.addSerializer(OntResource.class, new OntResourceSerializer());
+        ontResModule.addSerializer(Resource.class, new ResourceSerializer());
         mapper.registerModule(ontResModule);
         // return JsonMapper.builder()
         // .addModule(new JavaTimeModule())
@@ -76,6 +78,7 @@ public class Report {
         // SerializationFeature.FAIL_ON_EMPTY_BEANS
         final SimpleModule ontResModule = new SimpleModule();
         ontResModule.addSerializer(OntResource.class, new OntResourceSerializer());
+        ontResModule.addSerializer(Resource.class, new ResourceSerializer());
         mapper.registerModule(ontResModule);
         // return JsonMapper.builder()
         // .addModule(new JavaTimeModule())
